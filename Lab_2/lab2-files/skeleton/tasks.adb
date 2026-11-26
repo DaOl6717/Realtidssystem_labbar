@@ -28,10 +28,9 @@ package body Tasks is
    private
       -- Assign priority that is ceiling of the
       -- User tasks' priorities
-      pragma
-        Priority
-          (System.Priority'Last
-           - 1);  -- Set priority to one step less than highest
+      -- Set priority to one step less than highest
+      pragma Priority (System.Priority'Last - 1);
+
       currentID : EventID;                         -- Event data
       signalled : Boolean := false;                -- Flag for event signal
    end Event;
@@ -51,18 +50,16 @@ package body Tasks is
    end Event;
 
    task EventDispatcherTask is
-      pragma
-        Priority
-          (System.Priority'Last
-           - 3);  -- Sets priority to be lower than the Event object's priority and lower than MotorControlTask.
+      -- Sets priority to be lower than the Event object's priority and lower than MotorControlTask.
+      pragma Priority (System.Priority'Last - 3);
    end EventDispatcherTask;
    task body EventDispatcherTask is
       type KeysPressed is array (1 .. 4) of Boolean;  -- left, right, up, down
-      keys           : KeysPressed :=
-        (others =>
-           False);                            -- initialize  all keys to false
-      lightThreshold : Integer :=
-        350;                -- Light value below this is considered to be on the line
+      -- initialize  all keys to false
+      keys : KeysPressed := (others => False);
+
+      -- Light value below this is considered to be on the line
+      lightThreshold : Integer := 350;
       isOnLine       : Boolean := False;
 
       procedure NotifyKeyChanges (button : ButtonID; arrayIndex : Integer) is
@@ -71,12 +68,12 @@ package body Tasks is
          eventToSignal : EventID;
       begin
          prevVal := keys (arrayIndex);       -- Reads previous state of button
-         newVal :=
-           button_pressed
-             (button);          -- Reads new button state from simulator
 
-         -- If button goes from released to pressed...
+         -- Reads new button state from simulator
+         newVal := button_pressed (button);
+
          if (newVal = true and prevVal = false) then
+            -- Button was pressed
             Put ("Button ");
             Put (ButtonID'Image (button));
             Put_Line (" down");
@@ -96,12 +93,12 @@ package body Tasks is
             end case;
             Event.Signal
               (eventToSignal); -- Signals event to the protected object
-         -- ... or if button goes from pressed to released
+
          elsif (newVal = false and prevVal = true) then
+            -- Button was released
             Put (("Button "));
             Put (ButtonID'Image (button));
             Put_Line (" released!");
-            -- ... signal keyUpEvent for that button
             case button is
                when LeftButton  =>
                   eventToSignal := LeftReleased;
@@ -118,7 +115,7 @@ package body Tasks is
             Event.Signal
               (eventToSignal);         -- Signals event to the protected object
          end if;
-         keys (arrayIndex) := newVal;  -- Save for next call
+         keys (arrayIndex) := newVal;  -- Update state for the key
       end NotifyKeyChanges;
 
       function IsSensorValueOnLine (sensorValue : Integer) return Boolean is
@@ -166,10 +163,8 @@ package body Tasks is
    end EventDispatcherTask;
 
    task MotorControlTask is
-      pragma
-        Priority
-          (System.Priority'Last
-           - 2);  -- Sets priority to be lower than the Event object's priority
+      -- Sets priority to be lower than the Event object's priority
+      pragma Priority (System.Priority'Last - 2);
    end MotorControlTask;
    task body MotorControlTask is
       RecentEvent    : EventID;
@@ -231,15 +226,15 @@ package body Tasks is
       end OnKeyPress;
    begin
       loop
-         Event.Wait
-           (RecentEvent);  -- Block here until the dispatcher signals a new event
+         -- Block here until the dispatcher signals a new event
+         Event.Wait (RecentEvent);
          case RecentEvent is
             -- Line evasion
 
             when EnteredLine =>
                Put_Line ("Detected line");
                IsCrossingLine := True;
-
+               -- If we entered the line we should reverse the last move until we exit.
                case LastMove is
                   when 1      =>
                      -- Moved Forward
