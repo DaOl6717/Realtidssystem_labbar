@@ -6,51 +6,46 @@
 ! as the utilization (U) for the whole system.
 ! -------------------------------------------------------
 
-system 3_2 {
+system 4_5 {
   declarations {
-    tasks t1, t2, t3, t4;
-    indexed T,C,R,D,U;
+    tasks t1, t2;
+    indexed T,C,R,D,U,J,W;
     priority P;
-    blocking B;
-  }
-
-  semaphores {
-    semaphore(S1, t2, 1);
-    semaphore(S1, t4, 2);
   }
 
   initialise {
 
     ! Periods
-    T[t1] = 10;
-    T[t2] = 20;
-    T[t3] = 40;
-    T[t4] = 100;
-
+    T[t1] = 20;
+    T[t2] = 50;
 
     ! WCETs
-    C[t1] = 2;
-    C[t2] = 3;
-    C[t3] = 10;
-    C[t4] = 4;
+    C[t1] = 5;
+    C[t2] = 30;
 
     ! Deadlines (not used)
-    D[t1] = 5;
-    D[t2] = 12;
-    D[t3] = 40;
-    D[t4] = 50;
+    D[t1] = 10;
+    D[t2] = 50;
 
     ! Priorities
     P[t1] = 1;
     P[t2] = 2;
-    P[t3] = 3;
-    P[t4] = 4;
+
+    ! Jitter
+    J[t1] = 5;
+    J[t2] = 10;
+
+    W[t1] = 0;
+    W[t2]= 0;
   }
 
    formulas {
 
+    W[i] = C[i] + sigma(hp, ceiling((W[i] + J[j])/T[j]) * C[j]);
+    R[i] = W[i] + J[i];
+
     ! Calculate the response-time for each task
-    R[i] = B[i] + C[i] + sigma(hp, ceiling((R[i])/T[j]) * C[j]);
+    ! R[i] = C[i] + sigma(hp, ceiling((R[i])/T[j]) * C[j]);
 
 
     ! Calculate the utilization in the system

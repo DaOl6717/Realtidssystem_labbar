@@ -1,0 +1,45 @@
+! -------------------------------------------------------
+! One system with three tasks, (t1, t2, t3).
+! Each task has a Period (T), a Worst Case Computation Time (C)
+! a deadline (D) and a Period (P).
+! The response time (R) is calculated for each task as well
+! as the utilization (U) for the whole system.
+! -------------------------------------------------------
+
+system 4_4 {
+  declarations {
+    tasks t1, t2;
+    indexed T,C,R,D,U;
+    priority P;
+  }
+
+  initialise {
+
+    ! Periods
+    T[t1] = 20;
+    T[t2] = 50;
+
+    ! WCETs
+    C[t1] = 5;
+    C[t2] = 30;
+
+    ! Deadlines (not used)
+    D[t1] = 10;
+    D[t2] = 50;
+
+    ! Priorities
+    P[t1] = 1;
+    P[t2] = 2;
+  }
+
+   formulas {
+
+    ! Calculate the response-time for each task
+    R[i] = C[i] + sigma(hp, ceiling((R[i])/T[j]) * C[j]);
+
+
+    ! Calculate the utilization in the system
+    ! U must be indexed since lside and rside must be the same.
+    U[i] = sigma(all, C[j]/T[j]);
+  }
+}
