@@ -17,7 +17,7 @@ RV NO_ELABORATION_CODE
 RV MAX_TASKS=4
 RV MAX_ENTRY_QUEUE_LENGTH=1+
 
-U linetracker%b		linetracker.adb		a3d564af OO PK
+U linetracker%b		linetracker.adb		db9d4dd8 OO PK
 W ada%s			ada.ads			ada.ali
 Z ada.calendar.delays%s	a-caldel.adb		a-caldel.ali
 W ada.real_time%s	a-reatim.adb		a-reatim.ali
@@ -58,7 +58,7 @@ D interfac.ads		20250523110204 9111f9c1 interfaces%s
 D i-c.ads		20250523110204 aac316ce interfaces.c%s
 D i-cstrea.ads		20250523110204 ffd01b9d interfaces.c_streams%s
 D linetracker.ads	20261125211709 a106af48 linetracker%s
-D linetracker.adb	20261125211431 1c8d8756 linetracker%b
+D linetracker.adb	20261126094214 64c5ae21 linetracker%b
 D system.ads		20250523110204 14286b0f system%s
 D s-atacco.ads		20250523110204 5868e3ba system.address_to_access_conversions%s
 D s-atopri.ads		20250523110204 e19c1d89 system.atomic_primitives%s
@@ -119,102 +119,102 @@ G c Z b b [robotstate__getobstacledistanceP linetracker 24 7 none]
 G c Z b b [robotstateTVIP linetracker 17 4 none]
 G c Z b b [motorcontroltaskTK linetracker 60 9 none]
 G c Z b b [motorcontroltaskTKVIP linetracker 60 4 none]
-G c Z b b [linefollowingtaskTK linetracker 127 9 none]
-G c Z b b [linefollowingtaskTKVIP linetracker 127 4 none]
-G c Z b b [distancetaskTK linetracker 174 9 none]
-G c Z b b [distancetaskTKVIP linetracker 174 4 none]
-G c Z b b [displaytaskTK linetracker 230 9 none]
-G c Z b b [displaytaskTKVIP linetracker 230 4 none]
+G c Z b b [linefollowingtaskTK linetracker 123 9 none]
+G c Z b b [linefollowingtaskTKVIP linetracker 123 4 none]
+G c Z b b [distancetaskTK linetracker 164 9 none]
+G c Z b b [distancetaskTKVIP linetracker 164 4 none]
+G c Z b b [displaytaskTK linetracker 224 9 none]
+G c Z b b [displaytaskTKVIP linetracker 224 4 none]
 G r c none [b linetracker 10 1 none] [set_motor_speed webots_api 11 13 none]
 G r c none [b linetracker 10 1 none] [read_light_sensor webots_api 12 12 none]
 G r c none [b linetracker 10 1 none] [read_distance_sensor webots_api 13 12 none]
 G r c none [background linetracker 8 14 none] [simulation_stopped webots_api 14 12 none]
 G r c none [motorcontroltaskTK linetracker 60 9 none] [set_motor_speed webots_api 11 13 none]
-G r c none [linefollowingtaskTK linetracker 127 9 none] [read_light_sensor webots_api 12 12 none]
-G r c none [distancetaskTK linetracker 174 9 none] [read_distance_sensor webots_api 13 12 none]
+G r c none [linefollowingtaskTK linetracker 123 9 none] [read_light_sensor webots_api 12 12 none]
+G r c none [distancetaskTK linetracker 164 9 none] [read_distance_sensor webots_api 13 12 none]
 X 1 ada.ads
 16K9*Ada 20e8 18|4r6 4r25 19|4r6 4r25 5r6 5r25
 X 6 a-reatim.ads
 39K13*Real_Time 186e18 18|4w10 4r29 19|5w10 5r29
-50O9*Time<duration> 19|63r32 67r23 130r37 134r28 177r29 179r20 233r28 236r19
-55O9*Time_Span<duration> 19|65r32 132r37 178r29 235r28
-62V13*Clock{50O9} 19|64s9 131s9 177s37 233s36
-66V14*"+"{50O9} 19|121s23 168s23 224s23 278s23
-120V13*Milliseconds{55O9} 19|66s9 133s9 178s42 235s41
+50O9*Time<duration> 19|63r32 65r23 126r37 128r28 167r28 169r19 227r28 230r19
+55O9*Time_Span<duration> 19|64r32 127r37 168r28 229r28
+62V13*Clock{50O9} 19|63s40 126s45 167s36 227s36
+66V14*"+"{50O9} 19|117s23 158s23 218s23 272s23
+120V13*Milliseconds{55O9} 19|64s45 127s50 168s41 229s41
 X 13 a-textio.ads
 58K13*Text_IO 785e16 19|4w10 4r29
-515U14*Put 19|241s10 248s10 255s10
-565U14*Put_Line 19|242s10 249s10 258s16 261s16 264s16 267s16
+515U14*Put 19|235s10 242s10 249s10
+565U14*Put_Line 19|236s10 243s10 252s16 255s16 258s16 261s16
 X 18 linetracker.ads
-7K9*LineTracker 11l5 11e16 19|10b14 289l5 289t16
-8U14*Background 19|283b14 288l8 288t18
+7K9*LineTracker 11l5 11e16 19|10b14 283l5 283t16
+8U14*Background 19|277b14 282l8 282t18
 X 19 linetracker.adb
-12E9 ActionID 13e40 19r40 20r33 30r26 34r40 38r33 71r23 253r19
-13n7 TurnLeft{12E9} 112r18 165r35 257r18
-13n17 TurnRight{12E9} 115r18 162r35 260r18
-13n28 MoveForward{12E9} 30r38 109r18 159r35 263r18
-15i4 MaxSpeed{integer} 28r9 198r20 207r62 208r31 209r23 210r35 211r24
-17w14 RobotState 32b19 58l8 58t18 68r34 72r9 105r27 106r26 159r13 162r13
-. 165r13 222r10 223r10 239r36 246r39 253r31
-19U17 SetAction 19>28 34b17 37l11 37t20 159s24 162s24 165s24
+12E9 ActionID 13e40 19r40 20r33 30r26 34r40 38r33 68r23 247r19
+13n7 TurnLeft{12E9} 108r18 155r35 251r18
+13n17 TurnRight{12E9} 111r18 152r35 254r18
+13n28 MoveForward{12E9} 30r38 105r18 149r35 257r18
+15i4 MaxSpeed{integer} 28r9 191r20 201r62 202r31 203r23 204r35 205r24
+17w14 RobotState 32b19 58l8 58t18 66r34 68r35 101r27 102r26 149r13 152r13
+. 155r13 216r10 217r10 233r36 240r39 247r31
+19U17 SetAction 19>28 34b17 37l11 37t20 149s24 152s24 155s24
 19e28 NewAction{12E9} 34b28 36r27
-20V16 GetAction{12E9} 38b16 41l11 41t20 72s20 105s38 253s42
-21U17 SetTargetSpeed 21>33 42b17 45l11 45t25 223s21
+20V16 GetAction{12E9} 38b16 41l11 41t20 68s46 101s38 247s42
+21U17 SetTargetSpeed 21>33 42b17 45l11 45t25 217s21
 21i33 NewSpeed{integer} 42b33 44r25
-22V16 GetTargetSpeed{integer} 46b16 49l11 49t25 68s45 106s37 239s47
-23U17 SetObstacleDistance 23>38 50b17 53l11 53t30 222s21
+22V16 GetTargetSpeed{integer} 46b16 49l11 49t25 66s45 102s37 233s47
+23U17 SetObstacleDistance 23>38 50b17 53l11 53t30 216s21
 23i38 NewDist{integer} 50b38 52r30
-24V16 GetObstacleDistance{integer} 54b16 57l11 57t30 246s50
+24V16 GetObstacleDistance{integer} 54b16 57l11 57t30 240s50
 27i7 TargetSpeed{integer} 44r10 48r17
 29i7 ObstacleDistance=54:7{integer} 52r10 56r17
 30e7 CurrentAction{12E9} 36r10 40r17
-60t9 MotorControlTask 62b14 124l8 124t24
-63o7 StartTime{6|50O9} 102r15
-65o7 Period{6|55O9} 121r25
-67o7 Next{6|50O9} 102m7 121m10 121r18 122r22
-68i7 ForwardSpeed{integer} 84r21 84r35 89r22 89r37 106m10
-69i7 TurnSpeed{integer} 94r22 94r33 99r21 99r33
-71e7 CurrentAction{12E9} 105m10 108r15
-75U17 SetMotors 75b17 75>28 75>49 80l11 80t20 84s10 89s10 94s10 99s10
-75i28 Left{integer} 77r38
-75i49 Right{integer} 78r39
-82U17 MoveForwards 82b17 85l11 85t23 110s16
-87U17 MoveBackwards 87b17 90l11 90t24
-92U17 TurnLeft 92b17 95l11 95t19 113s16
-97U17 TurnRight 97b17 100l11 100t20 116s16
-127t9 LineFollowingTask 129b14 171l8 171t25
-130o7 StartTime{6|50O9} 150r15
-132o7 Period{6|55O9} 168r25
-134o7 Next{6|50O9} 150m7 168m10 168r18 169r22
-135i7 LightThreshold{integer} 143r28
-136b7 LeftSensorOnLine{boolean} 153m10 160r21
-137b7 MiddleSensorOnLine{boolean} 154m10 157r14
-138b7 RightSensorOnLine{boolean} 155m10 163r21
-141V16 IsSensorValueOnLine{boolean} 141b16 141>37 148l11 148t30 153s30 154s32
-. 155s31
-141i37 SensorValue{integer} 143r14
-174t9 DistanceTask 176b14 227l8 227t20
-177o7 StartTime{6|50O9} 218r15
-178o7 Period{6|55O9} 224r25
-179o7 Next{6|50O9} 218m7 224m10 224r18 225r22
-180i7 Distance{integer} 221m10 222r42 223r54
-182i7 TargetDist{integer} 194r22
-185V16 CalcTargetSpeed{integer} 185b16 185>33 216l11 216t26 223s37
-185i33 Distance{integer} 194r35 197r14
-186i10 TargetSpeed{integer} 206m13 208r17 210r20 213r23
-187f10 Smoothing{float} 207r43
-189i10 Margin{integer} 201r28 201r51
-191i10 DistDiff{integer} 194m10 201r17 201r39 207r31
-230t9 DisplayTask 232b14 281l8 281t19
-233o7 StartTime{6|50O9} 271r15
-235o7 Period{6|55O9} 278r25
-236o7 Next{6|50O9} 271m7 278m10 278r18 279r22
-238U17 PrintSpeed 238b17 243l11 243t21 274s10
-239i10 CurrentSpeed{integer} 242r35
-245U17 PrintObstacleDistance 245b17 250l11 250t32 275s10
-246i10 CurrentDistance{integer} 249r35
-252U17 PrintCurrentAction 252b17 269l11 269t29 276s10
-253e10 Action{12E9} 256r15
+60t9 MotorControlTask 62b14 120l8 120t24
+63o7 StartTime{6|50O9} 98r15
+64o7 Period{6|55O9} 117r25
+65o7 Next{6|50O9} 98m7 117m10 117r18 118r22
+66i7 ForwardSpeed{integer} 80r21 80r35 85r22 85r37 102m10
+67i7 TurnSpeed{integer} 90r22 90r33 95r21 95r33
+68e7 CurrentAction{12E9} 101m10 104r15
+71U17 SetMotors 71b17 71>28 71>49 76l11 76t20 80s10 85s10 90s10 95s10
+71i28 Left{integer} 73r38
+71i49 Right{integer} 74r39
+78U17 MoveForwards 78b17 81l11 81t23 106s16
+83U17 MoveBackwards 83b17 86l11 86t24
+88U17 TurnLeft 88b17 91l11 91t19 109s16
+93U17 TurnRight 93b17 96l11 96t20 112s16
+123t9 LineFollowingTask 125b14 161l8 161t25
+126o7 StartTime{6|50O9} 140r15
+127o7 Period{6|55O9} 158r25
+128o7 Next{6|50O9} 140m7 158m10 158r18 159r22
+129i7 LightThreshold{integer} 137r31
+130b7 LeftSensorOnLine{boolean} 143m10 150r21
+131b7 MiddleSensorOnLine{boolean} 144m10 147r14
+132b7 RightSensorOnLine{boolean} 145m10 153r21
+135V16 IsSensorValueOnLine{boolean} 135b16 135>37 138l11 138t30 143s30 144s32
+. 145s31
+135i37 SensorValue{integer} 137r17
+164t9 DistanceTask 166b14 221l8 221t20
+167o7 StartTime{6|50O9} 212r15
+168o7 Period{6|55O9} 218r25
+169o7 Next{6|50O9} 212m7 218m10 218r18 219r22
+170i7 Distance{integer} 215m10 216r42 217r54
+173i7 TargetDist{integer} 187r22
+176V16 CalcTargetSpeed{integer} 176b16 176>33 210l11 210t26 217s37
+176i33 Distance{integer} 187r35 190r14
+177i10 TargetSpeed{integer} 200m13 202r17 204r20 207r23
+180f10 Smoothing{float} 201r43
+184i10 Margin{integer} 194r28 194r51
+185i10 DistDiff{integer} 187m10 194r17 194r39 201r31
+224t9 DisplayTask 226b14 275l8 275t19
+227o7 StartTime{6|50O9} 265r15
+229o7 Period{6|55O9} 272r25
+230o7 Next{6|50O9} 265m7 272m10 272r18 273r22
+232U17 PrintSpeed 232b17 237l11 237t21 268s10
+233i10 CurrentSpeed{integer} 236r35
+239U17 PrintObstacleDistance 239b17 244l11 244t32 269s10
+240i10 CurrentDistance{integer} 243r35
+246U17 PrintCurrentAction 246b17 263l11 263t29 270s10
+247e10 Action{12E9} 250r15
 X 20 system.ads
 37K9*System 19|6w6 20|155e11
 X 38 s-stausa.ads
@@ -222,13 +222,13 @@ X 38 s-stausa.ads
 272U14*Output_Results 276i<c,__gnat_stack_usage_output_results>22
 X 55 webots_api.ads
 1K9*Webots_API 19|8w6 8r22 55|18e15
-8n20*LeftMotor{8E8} 19|77r27
-8n31*RightMotor{8E8} 19|78r27
-9n26*LS1{9E8} 19|153r70
-9n31*LS2{9E8} 19|154r72
-9n36*LS3{9E8} 19|155r71
-11U13*set_motor_speed 19|77s10 78s10
-12V12*read_light_sensor{integer} 19|153s51 154s53 155s52
-13V12*read_distance_sensor{integer} 19|221s22
-14V12*simulation_stopped{boolean} 19|285s17
+8n20*LeftMotor{8E8} 19|73r27
+8n31*RightMotor{8E8} 19|74r27
+9n26*LS1{9E8} 19|143r70
+9n31*LS2{9E8} 19|144r72
+9n36*LS3{9E8} 19|145r71
+11U13*set_motor_speed 19|73s10 74s10
+12V12*read_light_sensor{integer} 19|143s51 144s53 145s52
+13V12*read_distance_sensor{integer} 19|215s22
+14V12*simulation_stopped{boolean} 19|279s17
 

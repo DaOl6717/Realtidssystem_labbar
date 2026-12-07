@@ -24,7 +24,7 @@ RV MAX_PROTECTED_ENTRIES=1
 RV MAX_TASKS=2
 RV MAX_ENTRY_QUEUE_LENGTH=1+
 
-U tasks%b		tasks.adb		1712dc4d OO PF PK
+U tasks%b		tasks.adb		4de25937 OO PF PK
 W ada%s			ada.ads			ada.ali
 Z ada.calendar.delays%s	a-caldel.adb		a-caldel.ali
 Z ada.exceptions%s	a-except.adb		a-except.ali
@@ -95,7 +95,7 @@ D s-traent.ads		20250523110204 c81cbf8c system.traceback_entries%s
 D s-unstyp.ads		20250523110204 fa2a7f59 system.unsigned_types%s
 D s-wchcon.ads		20250523110204 d9032363 system.wch_con%s
 D tasks.ads		20261125213234 79126b38 tasks%s
-D tasks.adb		20261125213156 705efbc4 tasks%b
+D tasks.adb		20261126091817 2aae7ebe tasks%b
 D webots_api.ads	20261124105238 ef8f139d webots_api%s
 G a e
 G c b b b [b tasks 10 1 none]
@@ -108,104 +108,104 @@ G c Z b b [eventTVDI tasks 24 4 none]
 G c Z b b [eventTVDF tasks 24 4 none]
 G c Z b b [eventTVIP tasks 24 4 none]
 G c Z b b [P2bIP tasks 26 7 none]
-G c Z b b [eventdispatchertaskTK tasks 53 9 none]
-G c Z b b [eventdispatchertaskTKVIP tasks 53 4 none]
-G c Z b b [motorcontroltaskTK tasks 168 9 none]
-G c Z b b [motorcontroltaskTKVIP tasks 168 4 none]
+G c Z b b [eventdispatchertaskTK tasks 52 9 none]
+G c Z b b [eventdispatchertaskTKVIP tasks 52 4 none]
+G c Z b b [motorcontroltaskTK tasks 165 9 none]
+G c Z b b [motorcontroltaskTKVIP tasks 165 4 none]
 G r c none [b tasks 10 1 none] [button_pressed webots_api 15 12 none]
 G r c none [b tasks 10 1 none] [read_light_sensor webots_api 12 12 none]
 G r c none [b tasks 10 1 none] [set_motor_speed webots_api 11 13 none]
 G r c none [b tasks 10 1 none] [simulation_stopped webots_api 14 12 none]
 G r c none [background tasks 5 14 none] [simulation_stopped webots_api 14 12 none]
-G r c none [eventdispatchertaskTK tasks 53 9 none] [button_pressed webots_api 15 12 none]
-G r c none [eventdispatchertaskTK tasks 53 9 none] [read_light_sensor webots_api 12 12 none]
-G r c none [motorcontroltaskTK tasks 168 9 none] [set_motor_speed webots_api 11 13 none]
-G r c none [motorcontroltaskTK tasks 168 9 none] [simulation_stopped webots_api 14 12 none]
+G r c none [eventdispatchertaskTK tasks 52 9 none] [button_pressed webots_api 15 12 none]
+G r c none [eventdispatchertaskTK tasks 52 9 none] [read_light_sensor webots_api 12 12 none]
+G r c none [motorcontroltaskTK tasks 165 9 none] [set_motor_speed webots_api 11 13 none]
+G r c none [motorcontroltaskTK tasks 165 9 none] [simulation_stopped webots_api 14 12 none]
 X 1 ada.ads
 16K9*Ada 20e8 48|1r6 1r25 49|4r6 4r25 5r6 5r25
 X 7 a-reatim.ads
 39K13*Real_Time 186e18 48|1w10 1r29 49|5w10 5r29
 X 13 a-textio.ads
 58K13*Text_IO 785e16 49|4w10 4r29
-515U14*Put 49|80s13 81s13 101s13 102s13
-565U14*Put_Line 49|82s13 103s13 155s7 240s16 266s16
+515U14*Put 49|77s13 78s13 99s13 100s13
+565U14*Put_Line 49|79s13 101s13 152s7 235s16 261s16
 X 18 system.ads
-37K9*System 155e11 49|6w6 33r12 56r12 171r12
+37K9*System 155e11 49|6w6 32r24 54r24 167r24
 108I12*Any_Priority{integer}
-109I12*Priority{108I12} 49|33r19 56r19 171r19
+109I12*Priority{108I12} 49|32r31 54r31 167r31
 X 34 s-stausa.ads
 207U14*Initialize 208i<c,__gnat_stack_usage_initialize>22
 272U14*Output_Results 276i<c,__gnat_stack_usage_output_results>22
 X 48 tasks.ads
-4K9*Tasks 8l5 8e10 49|10b14 289l5 289t10
-5U14*Background 49|281b14 287l8 287t18
+4K9*Tasks 8l5 8e10 49|10b14 284l5 284t10
+5U14*Background 49|276b14 282l8 282t18
 X 49 tasks.adb
-12E9 EventID 22e18 26r28 27r33 35r19 40r28 46r33 71r26 175r24 209r37
-13n7 RightPressed{12E9} 89r36 224r18
-14n7 RightReleased{12E9} 110r36
-15n7 LeftPressed{12E9} 86r36 220r18
-16n7 LeftReleased{12E9} 107r36
-17n7 UpPressed{12E9} 92r36 212r18
-18n7 UpReleased{12E9} 113r36
-19n7 DownPressed{12E9} 95r36 216r18
-20n7 DownReleased{12E9} 116r36
-21n7 EnteredLine{12E9} 148r27 239r18
-22n7 ExitedLine{12E9} 145r27 265r18
-24w14 Event 39b19 51l8 51t13 97r13 118r13 145r13 148r13 234r10
-26Y13 Wait 26<19 40b13 45l11 45t15 234s16
-26e19 id{12E9} 43m10
-27U17 Signal 27>25 46b17 50l11 50t17 97s19 118s19 145s19 148s19
-27e25 id{12E9} 46b25 48r23
-35e7 currentID{12E9} 43r16 48r10
-36b7 signalled{boolean} 40r42 44r10 49r10
-40e19 id{12E9}
-53t9 EventDispatcherTask 59b14 166l8 166t27
-60A12 KeysPressed(boolean)<integer> 61r24
-61a7 keys{60A12} 73r21 121m10
-64i7 lightThreshold{integer} 126r28
-66b7 isOnLine{boolean} 140r24 151m10
-68U17 NotifyKeyChanges 68b17 68>35 68>54 122l11 122t27 158s10 159s10 160s10
-. 161s10
-68e35 button{50|10E8} 76r15 81r34 84r18 102r34 105r18
-68i54 arrayIndex{integer} 73r27 121r16
-69b10 prevVal{boolean} 73m10 79r32 100r36
-70b10 newVal{boolean} 74m10 79r14 100r17 121r31
-71e10 eventToSignal{12E9} 86m19 89m19 92m19 95m19 98r16 107m19 110m19 113m19
-. 116m19 119r16
-124V16 IsSensorValueOnLine{boolean} 124b16 124>37 131l11 131t30 141s23
-124i37 sensorValue{integer} 126r14
-134U17 NotifyLineChanges 134b17 152l11 152t28 162s10
-135b10 prevOnLine{boolean} 140m10 143r14 146r17
-136b10 newOnLine{boolean} 141m10 143r36 146r40 151r22
-137i10 sensorVal{integer} 139m10 141r44
-168t9 MotorControlTask 174b14 278l8 278t24
-175e7 RecentEvent{12E9} 235m13 236r15 273r31
-176i7 MaxSpeed{integer} 191r21 191r31 196r22 196r33 201r22 201r32 206r21
-. 206r32
-177b7 IsCrossingLine{boolean} 241m16 267m16 272r20
-179i7 LastMove{integer} 214m16 218m16 222m16 226m16 243r21
-182U17 SetMotors 182b17 182>28 182>49 187l11 187t20 191s10 196s10 201s10
-. 206s10 229s16 268s16
-182i28 left{integer} 184r38
-182i49 right{integer} 185r39
-189U17 MoveForwards 189b17 192l11 192t23 213s16 250s22
-194U17 MoveBackwards 194b17 197l11 197t24 217s16 246s22
-199U17 TurnLeft 199b17 202l11 202t19 221s16 258s22
-204U17 TurnRight 204b17 207l11 207t20 225s16 254s22
-209U17 OnKeyPress 209b17 209>29 231l11 231t21 273s19
-209e29 event{12E9} 211r15
+12E9 EventID 22e18 26r28 27r33 34r19 39r28 45r33 68r26 170r24 204r37
+13n7 RightPressed{12E9} 86r36 219r18
+14n7 RightReleased{12E9} 107r36
+15n7 LeftPressed{12E9} 83r36 215r18
+16n7 LeftReleased{12E9} 104r36
+17n7 UpPressed{12E9} 89r36 207r18
+18n7 UpReleased{12E9} 110r36
+19n7 DownPressed{12E9} 92r36 211r18
+20n7 DownReleased{12E9} 113r36
+21n7 EnteredLine{12E9} 145r27 234r18
+22n7 ExitedLine{12E9} 142r27 260r18
+24w14 Event 38b19 50l8 50t13 94r13 115r13 142r13 145r13 230r10
+26Y13 Wait 26<19 39b13 44l11 44t15 230s16
+26e19 id{12E9} 42m10
+27U17 Signal 27>25 45b17 49l11 49t17 94s19 115s19 142s19 145s19
+27e25 id{12E9} 45b25 47r23
+34e7 currentID{12E9} 42r16 47r10
+35b7 signalled{boolean} 39r42 43r10 48r10
+39e19 id{12E9}
+52t9 EventDispatcherTask 56b14 163l8 163t27
+57A12 KeysPressed(boolean)<integer> 59r14
+59a7 keys{57A12} 70r21 118m10
+62i7 lightThreshold{integer} 123r28
+63b7 isOnLine{boolean} 137r24 148m10
+65U17 NotifyKeyChanges 65b17 65>35 65>54 119l11 119t27 155s10 156s10 157s10
+. 158s10
+65e35 button{50|10E8} 73r36 78r34 81r18 100r34 102r18
+65i54 arrayIndex{integer} 70r27 118r16
+66b10 prevVal{boolean} 70m10 75r32 97r36
+67b10 newVal{boolean} 73m10 75r14 97r17 118r31
+68e10 eventToSignal{12E9} 83m19 86m19 89m19 92m19 95r16 104m19 107m19 110m19
+. 113m19 116r16
+121V16 IsSensorValueOnLine{boolean} 121b16 121>37 128l11 128t30 138s23
+121i37 sensorValue{integer} 123r14
+131U17 NotifyLineChanges 131b17 149l11 149t28 159s10
+132b10 prevOnLine{boolean} 137m10 140r14 143r17
+133b10 newOnLine{boolean} 138m10 140r36 143r40 148r22
+134i10 sensorVal{integer} 136m10 138r44
+165t9 MotorControlTask 169b14 273l8 273t24
+170e7 RecentEvent{12E9} 230m22 231r15 268r31
+171i7 MaxSpeed{integer} 186r21 186r31 191r22 191r33 196r22 196r32 201r21
+. 201r32
+172b7 IsCrossingLine{boolean} 236m16 262m16 267r20
+174i7 LastMove{integer} 209m16 213m16 217m16 221m16 238r21
+177U17 SetMotors 177b17 177>28 177>49 182l11 182t20 186s10 191s10 196s10
+. 201s10 224s16 263s16
+177i28 left{integer} 179r38
+177i49 right{integer} 180r39
+184U17 MoveForwards 184b17 187l11 187t23 208s16 245s22
+189U17 MoveBackwards 189b17 192l11 192t24 212s16 241s22
+194U17 TurnLeft 194b17 197l11 197t19 216s16 253s22
+199U17 TurnRight 199b17 202l11 202t20 220s16 249s22
+204U17 OnKeyPress 204b17 204>29 226l11 226t21 268s19
+204e29 event{12E9} 206r15
 X 50 webots_api.ads
 1K9*Webots_API 49|8w6 8r22 50|18e15
-8n20*LeftMotor{8E8} 49|184r27
-8n31*RightMotor{8E8} 49|185r27
-9n31*LS2{9E8} 49|139r42
-10E8*ButtonID 49|68r44 81r18 102r18 50|10e67
-10n21*UpButton{10E8} 49|91r21 112r21 160r28
-10n31*DownButton{10E8} 49|94r21 115r21 161r28
-10n43*LeftButton{10E8} 49|85r21 106r21 158r28
-10n55*RightButton{10E8} 49|88r21 109r21 159r28
-11U13*set_motor_speed 49|184s10 185s10
-12V12*read_light_sensor{integer} 49|139s23
-14V12*simulation_stopped{boolean} 49|276s20 284s17
-15V12*button_pressed{boolean} 49|75s12
+8n20*LeftMotor{8E8} 49|179r27
+8n31*RightMotor{8E8} 49|180r27
+9n31*LS2{9E8} 49|136r42
+10E8*ButtonID 49|65r44 78r18 100r18 50|10e67
+10n21*UpButton{10E8} 49|88r21 109r21 157r28
+10n31*DownButton{10E8} 49|91r21 112r21 158r28
+10n43*LeftButton{10E8} 49|82r21 103r21 155r28
+10n55*RightButton{10E8} 49|85r21 106r21 156r28
+11U13*set_motor_speed 49|179s10 180s10
+12V12*read_light_sensor{integer} 49|136s23
+14V12*simulation_stopped{boolean} 49|271s20 279s17
+15V12*button_pressed{boolean} 49|73s20
 

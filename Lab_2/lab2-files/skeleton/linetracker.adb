@@ -30,7 +30,7 @@ package body LineTracker is
       CurrentAction    : ActionID := MoveForward;  -- The default action
    end RobotState;
    protected body RobotState is
-      -- Procedures for retreiving/setting robot states
+      -- Procedures for retreiving/setting values in the state
       procedure SetAction (NewAction : ActionID) is
       begin
          CurrentAction := NewAction;
@@ -60,16 +60,12 @@ package body LineTracker is
    task MotorControlTask is
    end MotorControlTask;
    task body MotorControlTask is
-      StartTime     : constant Time :=
-        Clock;                  -- Get current time
-      Period        : constant Time_Span :=
-        Milliseconds (50); -- Set task period
+      StartTime     : constant Time := Clock;
+      Period        : constant Time_Span := Milliseconds (50);
       Next          : Time;
       ForwardSpeed  : Integer := RobotState.GetTargetSpeed;
-      TurnSpeed     : Integer :=
-        100;                          -- Turn speed always 100
-      CurrentAction : ActionID :=
-        RobotState.GetAction;        -- What action to do
+      TurnSpeed     : Integer := 100;
+      CurrentAction : ActionID := RobotState.GetAction;
 
       -- Helper: Set motor speed
       procedure SetMotors (Left : Integer := 0; Right : Integer := 0) is
@@ -127,24 +123,18 @@ package body LineTracker is
    task LineFollowingTask is
    end LineFollowingTask;
    task body LineFollowingTask is
-      StartTime          : constant Time :=
-        Clock;                   -- Get current time
-      Period             : constant Time_Span :=
-        Milliseconds (50);  -- Set task period
+      StartTime          : constant Time := Clock;
+      Period             : constant Time_Span := Milliseconds (50);
       Next               : Time;
       LightThreshold     : constant Integer := 350;
       LeftSensorOnLine   : Boolean;
       MiddleSensorOnLine : Boolean;
       RightSensorOnLine  : Boolean;
 
-      -- Helper: Returns if sensor is on line
+      -- Helper: Returns if measured sensor value is on line
       function IsSensorValueOnLine (SensorValue : Integer) return Boolean is
       begin
-         if (SensorValue < LightThreshold) then
-            return True;
-         else
-            return False;
-         end if;
+         return SensorValue < LightThreshold;
       end IsSensorValueOnLine;
    begin
       Next := StartTime;
@@ -155,13 +145,13 @@ package body LineTracker is
          RightSensorOnLine := IsSensorValueOnLine (read_light_sensor (LS3));
 
          if (MiddleSensorOnLine) then
-            -- Forward
+            -- Move forward
             RobotState.SetAction (MoveForward);
          elsif (not LeftSensorOnLine) then
-            -- Right
+            -- Turn right
             RobotState.SetAction (TurnRight);
          elsif (not RightSensorOnLine) then
-            -- Left
+            -- Turn left
             RobotState.SetAction (TurnLeft);
          end if;
 
@@ -174,22 +164,25 @@ package body LineTracker is
    task DistanceTask is
    end DistanceTask;
    task body DistanceTask is
-      StartTime  : constant Time := Clock;                  -- Current time
-      Period     : constant Time_Span := Milliseconds (20); -- Set task period
-      Next       : Time;
-      Distance   :
-        Integer;                                 -- Latest distance sensor reading
-      TargetDist : Integer :=
-        200;                          -- The distance the robot tries to keep
+      StartTime : constant Time := Clock;
+      Period    : constant Time_Span := Milliseconds (20);
+      Next      : Time;
+      Distance  : Integer;
 
+      -- The distance the robot tries to keep
+      TargetDist : Integer := 200;
+
+      -- Helper: Calculates robot speed based on the distance to an obstacle.
       function CalcTargetSpeed (Distance : Integer) return Integer is
          TargetSpeed : Integer := 0;   -- Speed to return
-         Smoothing   : Float :=
-           0.005; -- Scales how strongly the speed reacts to the error
-         Margin      : Integer :=
-           30;  -- Dead zone around the target when the robot stops
-         DistDiff    :
-           Integer;        -- How far the reading is from the target
+
+         -- Scales how strongly the speed reacts to the error
+         Smoothing : Float := 0.005;
+
+         -- Margin around the target distance when the robot stops
+         -- Used to stop oscillations
+         Margin   : Integer := 30;
+         DistDiff : Integer;        -- How far the reading is from the target
       begin
          DistDiff := TargetDist - Distance;
 
@@ -199,9 +192,10 @@ package body LineTracker is
          else
 
             if (DistDiff < Margin and DistDiff > -Margin) then
-               -- Inside dead zone, stop the robot
+               -- Inside the stop distance margin, stop the robot
                return 0;
             end if;
+
             -- Increased speed with increased distance, but no more than MaxSpeed
             TargetSpeed :=
               Integer (Float (DistDiff) * Smoothing * Float (MaxSpeed));
